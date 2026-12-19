@@ -14,7 +14,7 @@
   "dependencies": {
     "@photostructure/tz-lookup": "^11.8.0",
     "adhan": "^4.4.6",
-    "web-push": "^3.6.7"
+    "web-push": "^4.0.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20240620.0",
