@@ -1,7 +1,8 @@
 # Monthly dependency update pull requests.
-# Minor and patch updates are grouped into one PR, and GitHub Actions into
-# another. Dependabot rebases its own open PRs and replaces them when newer
-# versions come out, so a PR left open just stays current.
+# Minor and patch updates are grouped into one PR, major updates into
+# another, and GitHub Actions into a third. Dependabot rebases its own
+# open PRs and replaces them when newer versions come out, so a PR left
+# open just stays current.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
@@ -17,7 +18,9 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 2
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+      major:
+        update-types: ["major"]
