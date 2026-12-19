@@ -1,4 +1,4 @@
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import type { PrayerName } from './prayer-times';
 import { log } from './logger';
 import { getNotificationTitle, type Locale } from './i18n';
