@@ -80,8 +80,11 @@ export async function sendPush(
   // Parse TTL from env or use the override. Default 21600s = 6 hours.
   const ttlSeconds = ttl ?? parseInt(env.PN_TTL_SECONDS ?? '21600', 10);
 
+  // Prayer times are time-sensitive. Without an explicit urgency, web-push sends
+  // "Urgency: normal", which lets push services (Apple in particular) hold the
+  // message to save the device's battery. "high" asks for immediate delivery.
   try {
-    await webpush.sendNotification(pushSub, payload, { TTL: ttlSeconds });
+    await webpush.sendNotification(pushSub, payload, { TTL: ttlSeconds, urgency: 'high' });
     log.debug(`[push] ok: sub=${subscription.endpoint.slice(0, 50)}... prayer=${prayer} ttl=${ttlSeconds}s`);
     return { ok: true };
   } catch (error: unknown) {

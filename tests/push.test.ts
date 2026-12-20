@@ -124,7 +124,7 @@ describe('sendPush', () => {
       expect(mockSendNotification).toHaveBeenCalledWith(
         expect.anything(),
         expect.anything(),
-        { TTL: 21600 },
+        { TTL: 21600, urgency: 'high' },
       );
     });
 
@@ -134,7 +134,7 @@ describe('sendPush', () => {
       expect(mockSendNotification).toHaveBeenCalledWith(
         expect.anything(),
         expect.anything(),
-        { TTL: 3600 },
+        { TTL: 3600, urgency: 'high' },
       );
     });
 
@@ -144,7 +144,7 @@ describe('sendPush', () => {
       expect(mockSendNotification).toHaveBeenCalledWith(
         expect.anything(),
         expect.anything(),
-        { TTL: 7200 },
+        { TTL: 7200, urgency: 'high' },
       );
     });
 
@@ -154,7 +154,14 @@ describe('sendPush', () => {
       const args = mockSendNotification.mock.calls[0];
       // args: [pushSub, payload, options]
       expect(args).toHaveLength(3);
-      expect(args[2]).toEqual({ TTL: 21600 });
+      expect(args[2]).toEqual({ TTL: 21600, urgency: 'high' });
     });
+  });
+
+  it('asks the push service for immediate delivery (urgency high)', async () => {
+    mockSendNotification.mockResolvedValue({ statusCode: 201 });
+    await sendPush(ENV, SUBSCRIPTION, 'maghrib', 'en');
+    const [, , options] = mockSendNotification.mock.calls[0];
+    expect(options.urgency).toBe('high');
   });
 });
