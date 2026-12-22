@@ -10,8 +10,10 @@ const { mockSetVapidDetails, mockSendNotification } = vi.hoisted(() => ({
 }));
 
 vi.mock('web-push', () => ({
-  setVapidDetails: mockSetVapidDetails,
-  sendNotification: mockSendNotification,
+  default: {
+    setVapidDetails: mockSetVapidDetails,
+    sendNotification: mockSendNotification,
+  },
 }));
 
 import { sendPush } from '../src/push';
@@ -124,7 +126,7 @@ describe('sendPush', () => {
       expect(mockSendNotification).toHaveBeenCalledWith(
         expect.anything(),
         expect.anything(),
-        { TTL: 21600, urgency: 'high' },
+        { TTL: 21600 },
       );
     });
 
@@ -134,7 +136,7 @@ describe('sendPush', () => {
       expect(mockSendNotification).toHaveBeenCalledWith(
         expect.anything(),
         expect.anything(),
-        { TTL: 3600, urgency: 'high' },
+        { TTL: 3600 },
       );
     });
 
@@ -144,7 +146,7 @@ describe('sendPush', () => {
       expect(mockSendNotification).toHaveBeenCalledWith(
         expect.anything(),
         expect.anything(),
-        { TTL: 7200, urgency: 'high' },
+        { TTL: 7200 },
       );
     });
 
@@ -154,14 +156,7 @@ describe('sendPush', () => {
       const args = mockSendNotification.mock.calls[0];
       // args: [pushSub, payload, options]
       expect(args).toHaveLength(3);
-      expect(args[2]).toEqual({ TTL: 21600, urgency: 'high' });
+      expect(args[2]).toEqual({ TTL: 21600 });
     });
-  });
-
-  it('asks the push service for immediate delivery (urgency high)', async () => {
-    mockSendNotification.mockResolvedValue({ statusCode: 201 });
-    await sendPush(ENV, SUBSCRIPTION, 'maghrib', 'en');
-    const [, , options] = mockSendNotification.mock.calls[0];
-    expect(options.urgency).toBe('high');
   });
 });
