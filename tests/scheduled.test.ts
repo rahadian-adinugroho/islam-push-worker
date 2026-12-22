@@ -10,8 +10,10 @@ const { mockSetVapidDetails, mockSendNotification } = vi.hoisted(() => ({
 }));
 
 vi.mock('web-push', () => ({
-  setVapidDetails: mockSetVapidDetails,
-  sendNotification: mockSendNotification,
+  default: {
+    setVapidDetails: mockSetVapidDetails,
+    sendNotification: mockSendNotification,
+  },
 }));
 
 // ---------------------------------------------------------------------------
